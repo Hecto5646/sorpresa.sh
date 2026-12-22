@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una pequeña sorpresa ❤️</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #090b10;
+      --window: #15171d;
+      --terminal: #050505;
+      --muted: #9297a3;
+      --green: #83e6a1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 16px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at top, #202535 0%, #10131c 42%, var(--background) 100%);
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .window {
+      width: min(100%, 760px);
+      overflow: hidden;
+      border: 1px solid #343844;
+      border-radius: 13px;
+      background: var(--window);
+      box-shadow: 0 24px 80px #0009, 0 2px 8px #0005;
+    }
+
+    .titlebar {
+      height: 43px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 0 15px;
+      border-bottom: 1px solid #30333b;
+      background: linear-gradient(#242730, #1b1e26);
+    }
+
+    .traffic-lights { display: flex; gap: 8px; }
+    .traffic-lights span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: block;
+      background: #ff5f57;
+    }
+    .traffic-lights span:nth-child(2) { background: #febc2e; }
+    .traffic-lights span:nth-child(3) { background: #28c840; }
+
+    .window-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #c4c7cf;
+      font-size: 12px;
+      letter-spacing: .2px;
+    }
+
+    .terminal {
+      width: 100%;
+      height: 700px;
+      min-height: 700px;
+      overflow: auto;
+      padding: 18px;
+      background: var(--terminal);
+      scrollbar-color: #444 #090909;
+    }
+
+    .prompt {
+      margin: 0 0 12px;
+      color: var(--green);
+      font: 13px/1.5 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    #ascii-art {
+      display: block;
+      width: max-content;
+      max-width: none;
+      margin: 0 auto;
+      padding: 0;
+      overflow: visible;
+      white-space: pre;
+      background: #000;
+      color: #fff;
+      font-family: "SF Mono", Menlo, Monaco, "Courier New", monospace;
+      font-size: 1.45px;
+      line-height: 1;
+      letter-spacing: 0;
+      font-weight: bold;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .message {
+      margin: 14px 0 0;
+      color: #f6f6f6;
+      font: 600 clamp(14px, 2vw, 19px)/1.6 "SFMono-Regular", Consolas, monospace;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .message.visible { opacity: 1; transform: translateY(0); }
+    .message.secondary { color: #ff9fc4; }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      margin-left: 4px;
+      vertical-align: -2px;
+      background: #e7e7e7;
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink { to { visibility: hidden; } }
+
+    .footer {
+      padding: 10px 15px;
+      border-top: 1px solid #30333b;
+      color: var(--muted);
+      background: #191c23;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        min-height: 100svh;
+        padding: 10px 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .window {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 11px;
+      }
+      .titlebar { height: 39px; }
+      .terminal {
+        width: 100%;
+        height: min(700px, 84svh);
+        min-height: 0;
+        padding: 12px 5px;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+      .prompt {
+        margin-bottom: 10px;
+        font-size: 10px;
+        overflow-wrap: anywhere;
+      }
+      /* 700 columnas completas ajustadas al ancho del móvil.
+         No se modifica ningún carácter ni fila del ASCII. */
+      #ascii-art {
+        width: max-content;
+        max-width: none;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: calc((100vw - 38px) / 420);
+        line-height: 1;
+      }
+      .message {
+        font-size: clamp(11px, 3.2vw, 16px);
+        overflow-wrap: anywhere;
+      }
+      .footer { font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="window" aria-label="Ventana de terminal">
+    <header class="titlebar">
+      <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="window-title">Terminal — sorpresa.sh</div>
+    </header>
+
+    <section class="terminal" id="terminal" aria-live="polite">
+      <p class="prompt">hector@macbook ~ % ./sorpresa.sh</p>
+      <pre id="ascii-art"></pre>
+      <p class="message" id="message-one">ERES LA MEJOR AMIGA DEL MUNDO &lt;3</p>
+      <p class="message secondary" id="message-two">T'ESTIME<span class="cursor" aria-hidden="true"></span></p>
+    </section>
+
+    <footer class="footer">Proceso finalizado · ❤️</footer>
+  </main>
+
+  <script>
+    const asciiEl = document.getElementById('ascii-art');
+    const terminal = document.getElementById('terminal');
+    const messageOne = document.getElementById('message-one');
+    const messageTwo = document.getElementById('message-two');
+
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function loadAsciiImage() {
+      // Descarga el archivo original y extrae su contenido sin crear
+      // un segundo árbol DOM enorme con DOMParser.
+      const response = await fetch('./foto%20ascii.html', { cache: 'force-cache' });
+      if (!response.ok) throw new Error('No se ha podido cargar foto ascii.html');
+
+      const source = await response.text();
+      const match = source.match(/<body[^>]*>\s*<div[^>]*>([\s\S]*?)<\/div>\s*<\/body>/i);
+      if (!match) throw new Error('No se ha encontrado la fotografía ASCII.');
+
+      // Se inserta la imagen completa de una sola vez: mismos caracteres,
+      // mismos colores y mismas filas, sin animación lenta de escritura.
+      const imageHtml = match[1].replace(/<br\s*\/?\s*>/gi, '');
+      asciiEl.innerHTML = imageHtml;
+    }
+
+    async function runSequence() {
+      try {
+        await loadAsciiImage();
+
+        // Mostrar la imagen completa inmediatamente y después los mensajes.
+        terminal.scrollTop = 0;
+        await sleep(120);
+        messageOne.classList.add('visible');
+        terminal.scrollTop = terminal.scrollHeight;
+
+        await sleep(450);
+        messageTwo.classList.add('visible');
+        terminal.scrollTop = terminal.scrollHeight;
+      } catch (error) {
+        console.error(error);
+        asciiEl.textContent = 'ERROR: No se pudo cargar la fotografía ASCII.\n\nComprueba que "foto ascii.html" está junto a index.html.';
+      }
+    }
+
+    runSequence();
+  </script>
+</body>
+</html>
